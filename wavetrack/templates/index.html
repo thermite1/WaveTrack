@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111614">
+  <title>WaveTrack — Hand Wave Counter</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icon.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline shell">
+      <a class="brand" href="/" aria-label="WaveTrack dashboard">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        WaveTrack
+      </a>
+      <div class="endpoint"><span class="dot" id="service-dot"></span><span id="service-label">Connecting to server</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div><h1>Hand wave counter</h1><p>Raise an open palm and move it side to side, or wave from the wrist.</p></div>
+      <div class="elapsed"><span>SESSION</span><time id="session">00:00:00</time></div>
+    </div>
+
+    <div class="workspace">
+      <section class="panel camera-card" aria-labelledby="feed-title">
+        <div class="panel-head">
+          <h2 id="feed-title">Camera feed</h2>
+          <div class="camera-options">
+            <span class="camera-pill" id="camera-pill" data-state="connecting"><span class="dot"></span><span id="camera-status">Connecting</span></span>
+          </div>
+        </div>
+        <div class="preview" id="preview">
+          <img id="stream" alt="Live camera feed with hand landmark overlay" hidden>
+          <div class="no-video" id="no-video">
+            <span class="viewfinder" aria-hidden="true">＋</span>
+            <strong id="feed-status">Connecting to camera</strong>
+            <span id="feed-error"></span>
+          </div>
+          <button class="fullscreen" id="fullscreen" type="button" aria-label="Enter camera fullscreen" title="Fullscreen">
+            <span class="fullscreen-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="feed-meta">
+          <span id="backend">Camera backend · N/A</span>
+          <span><span class="landmark-key"></span><span id="landmarks">0 / 21 landmarks</span></span>
+        </div>
+      </section>
+
+      <aside class="controls">
+        <section class="panel tally" id="tally" aria-labelledby="tally-title">
+          <div class="section-line">
+            <h2 id="tally-title">Waves counted</h2>
+            <span class="count-state" id="count-state">Connecting</span>
+          </div>
+          <output id="count" aria-live="polite" aria-atomic="true">0</output>
+          <p id="gesture" aria-live="polite">Waiting for the camera</p>
+          <div class="actions">
+            <button id="toggle" class="primary" type="button" disabled>Pause counting</button>
+            <button id="reset" class="secondary" type="button" disabled>Reset</button>
+          </div>
+        </section>
+
+        <section class="panel tracking" aria-labelledby="track-title">
+          <h2 id="track-title">Hand tracking</h2>
+          <dl>
+            <div><dt>Hand detection</dt><dd id="hand">N/A</dd></div>
+            <div><dt>Hand pose</dt><dd id="hand-pose">N/A</dd></div>
+            <div><dt>Movement</dt><dd id="direction">N/A</dd></div>
+            <div><dt>Handedness</dt><dd id="handedness">N/A</dd></div>
+            <div><dt>Handedness score</dt><dd id="score">N/A</dd></div>
+          </dl>
+          <div class="sensitivity">
+            <label for="sensitivity">Gesture sensitivity</label>
+            <output id="sensitivity-value" for="sensitivity">N/A</output>
+            <input id="sensitivity" type="range" min="0" max="100" value="50" disabled>
+            <div class="scale"><span>Wider motion</span><span>Smaller motion</span></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="system" aria-labelledby="system-title">
+      <h2 id="system-title">System performance</h2>
+      <dl class="panel metrics">
+        <div><dt>Processing FPS</dt><dd id="fps">N/A</dd></div>
+        <div><dt>Resolution</dt><dd id="resolution">N/A</dd></div>
+        <div><dt>CPU utilization</dt><dd id="cpu">N/A</dd></div>
+        <div><dt>RAM utilization</dt><dd id="ram">N/A</dd></div>
+        <div><dt>Device temperature</dt><dd id="temperature">N/A</dd></div>
+      </dl>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

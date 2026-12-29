@@ -1,0 +1,25 @@
+[server]
+host = "127.0.0.1"
+port = 8000
+
+[camera]
+backend = "auto" # auto, usb, or picamera2
+index = 0
+width = 640
+height = 480
+fps = 30
+mirror = true
+fourcc = "" # USB pixel format, e.g. "MJPG"; empty uses the driver's choice
+
+[processing]
+width = 480
+fps = 24
+jpeg_quality = 80
+
+[gesture]
+sensitivity = 50
+smoothing_seconds = 0.045
+min_leg_seconds = 0.12
+max_leg_seconds = 1.15
+max_gap_seconds = 0.24
+cooldown_seconds = 0.22

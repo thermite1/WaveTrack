@@ -1,0 +1,16 @@
+[Unit]
+Description=WaveTrack hand wave counter for %i
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/home/%i/wavetrack
+ExecStart=/bin/bash /home/%i/wavetrack/scripts/start-pi.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
